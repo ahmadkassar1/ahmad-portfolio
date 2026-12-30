@@ -122,7 +122,7 @@ html[data-moving] .grid > .sockets { visibility: visible; opacity: 0.09; }
 .email { display: block; aspect-ratio: 29 / 5; width: min(100%, calc((100svh - 420px) / 5 * 29)); min-width: min(100%, 320px); }
 .address { font-size: clamp(1.25rem, 2.6vw, 2.25rem); font-weight: 600; letter-spacing: -0.015em; overflow-wrap: anywhere; }
 .contact footer { padding-top: 1.5rem; }
-.contact footer a { text-decoration: underline; text-underline-offset: 4px; display: inline-block; padding-block: 0.6rem; }
+.contact footer a { text-decoration: underline; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px; }
 
 @media (max-width: 699px) {
   .bar-section { display: none !important; }
