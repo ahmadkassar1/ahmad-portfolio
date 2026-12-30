@@ -3,7 +3,7 @@ import { site } from "@/data/site";
 // Shared by the ledger and the Ops Deck so both views tell the same story.
 export const aboutNarrative = [
   "I am a full-stack developer and ERP specialist focused on B2B business software, from project management, finance, accounting, sales, and stock management to configurable forms and Kanban workflows.",
-  "At Horecons (Oct 2025 – Feb 2026) and Interphase (Mar 2024 – Sep 2025), I built Angular and TypeScript features for business platforms. My project work also spans React and Next.js applications, backend API routes, Supabase, PostgreSQL, AI-integrated CRM features, and n8n automation.",
+  "At Horecons I build full stack features for a multi-tenant ERP: Laravel APIs, database migrations, and the React and Next.js screens that use them. Before that, at Interphase, I built Angular and TypeScript modules for a task management platform. My own projects use Next.js, PostgreSQL, Supabase, and AI integrations.",
   "I focus on reusable components, clear data flows, accessible controls, and automated tests. My training includes coursework with Programming Advices and Scrimba, plus participation in the four-week assessment at 42 Beirut.",
 ];
 

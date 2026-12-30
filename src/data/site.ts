@@ -9,7 +9,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/ahmad-kassar-2627ab2bb",
   cv: "/Ahmad_Kassar_Full_Stack_CV.pdf",
   contactSummary:
-    "Open to remote full-stack, ERP, and SaaS roles, and freelance business software projects. I build applications across interfaces, APIs, and data, including AI integrations and workflow automation.",
+    "I build ERP, SaaS and e-commerce applications across interfaces, APIs, and data, including AI integrations and workflow automation.",
   description:
-    "Full-Stack Developer and ERP Specialist building B2B ERP, SaaS, and AI-integrated web applications with Angular, React, Next.js, and PostgreSQL. Based in Lebanon.",
+    "Full-Stack Developer and ERP Specialist building B2B ERP, SaaS, and AI-integrated web applications with React, Next.js, Angular, Laravel, and PostgreSQL. Based in Lebanon.",
 } as const;

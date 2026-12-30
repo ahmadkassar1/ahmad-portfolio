@@ -6,7 +6,7 @@ export type SkillGroup = {
 export const skillGroups: SkillGroup[] = [
   {
     label: "Languages",
-    items: ["TypeScript", "JavaScript", "HTML", "CSS / SCSS", "SQL"],
+    items: ["TypeScript", "JavaScript", "PHP", "HTML", "CSS / SCSS", "SQL"],
   },
   {
     label: "Frameworks & UI",
@@ -14,6 +14,7 @@ export const skillGroups: SkillGroup[] = [
       "Angular — standalone components, signals",
       "React",
       "Next.js — App Router",
+      "Laravel",
       "Tailwind CSS",
       "Component-driven design (shadcn/ui patterns)",
     ],
@@ -27,6 +28,7 @@ export const skillGroups: SkillGroup[] = [
       "Next.js API routes",
       "Supabase",
       "PostgreSQL",
+      "MySQL",
       "Routing, guards & navigation flows",
     ],
   },
@@ -39,7 +41,7 @@ export const skillGroups: SkillGroup[] = [
       "Linux & shell",
       "n8n automation",
       "AI feature integration",
-      "Playwright · Jasmine · Jest",
+      "Playwright · Vitest · Pest · Jasmine",
     ],
   },
   {
