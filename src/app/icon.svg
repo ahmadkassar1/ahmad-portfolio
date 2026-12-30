@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#12399a"/>
-  <text x="32" y="43" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="32" fill="#faf9f7" text-anchor="middle">ak</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#1bb8b2"/><path fill="#0b1726" d="M7 7h9.4v9.4H7zM17.2 7h9.4v9.4h-9.4zM27.4 7h9.4v9.4h-9.4zM37.6 7H47v9.4h-9.4zM47.8 7h9.4v9.4h-9.4zM7 17.2h9.4v9.4H7zM47.8 17.2h9.4v9.4h-9.4zM7 27.4h9.4v9.4H7zM17.2 27.4h9.4v9.4h-9.4zM27.4 27.4h9.4v9.4h-9.4zM37.6 27.4H47v9.4h-9.4zM47.8 27.4h9.4v9.4h-9.4zM7 37.6h9.4V47H7zM47.8 37.6h9.4V47h-9.4zM7 47.8h9.4v9.4H7zM47.8 47.8h9.4v9.4h-9.4z"/></svg>

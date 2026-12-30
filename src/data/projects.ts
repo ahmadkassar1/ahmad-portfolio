@@ -1,91 +1,61 @@
-export type ProjectLink = {
-  label: string;
-  href: string;
-  /** "demo" renders as the primary (filled) button; "repo"/undefined as a
-   *  secondary outline link. */
-  type?: "demo" | "repo";
-};
-
+export type ProjectView = { file: string; label: string; alt: string; lang?: string };
 export type Project = {
-  index: string;
+  id: string;
   name: string;
-  kind: string;
-  stack: string[];
-  /** One outcome-first sentence — the only prose at showcase level. */
-  outcome: string;
-  /** Up to two supporting points. */
-  highlights: string[];
-  /** What building this proves — capability, not features. */
-  demonstrates: string;
-  /** Which coded vignette renders as this project's visual. */
-  vignette: "pipeline" | "qr-menu" | "publishing" | "storefront";
-  /** Only verified public links belong here. Omit unavailable sources. */
-  links: ProjectLink[];
+  what: string;
+  built: string;
+  stack: string;
+  links: { label: string; href: string }[];
+  views: ProjectView[];
+  /** Tile colour, and the colour a tile turns under the pointer. */
+  color: string;
+  hot: string;
 };
 
 export const projects: Project[] = [
   {
-    index: "01",
-    name: "AI Lead Generation & CRM Pipeline",
-    kind: "SaaS product",
-    stack: ["Next.js", "TypeScript", "Supabase", "AI workflows"],
-    outcome:
-      "A compact SaaS that takes a business lead from first contact to closed. Capture, pipeline stages, follow-ups, and AI-drafted outreach in one system.",
-    highlights: [
-      "Built around sales operations from the start: pipeline logic, API routes, and automation hooks shape the whole data model.",
-      "Lead capture stores straight into Supabase and surfaces in a CRM-style pipeline with stages and follow-ups.",
+    id: "bnh-beauty",
+    name: "BNH Beauty",
+    what: "An online beauty store for Lebanon, in Arabic and English, with search, cart, checkout and order tracking.",
+    built: "Behind it, an admin console runs orders, inventory and customers for three staff roles. Unit, database and end-to-end tests cover the core flows.",
+    stack: "Next.js, TypeScript, PostgreSQL, Prisma",
+    links: [{ label: "Open the store", href: "https://bnh-beauty.vercel.app/en" }],
+    views: [
+      { file: "bnh-en", label: "English", alt: "BNH Beauty store home page in English, with product boxes, offers and best sellers" },
+      { file: "bnh-ar", label: "العربية", lang: "ar", alt: "The same store in Arabic, laid out from right to left" },
     ],
-    demonstrates:
-      "Connects a lead schema, pipeline state and AI integration within a single workflow.",
-    vignette: "pipeline",
-    links: [],
+    color: "#7a0b3d",
+    hot: "#ffffff",
   },
   {
-    index: "02",
-    name: "Restaurant QR Menu & Ordering",
-    kind: "Multi-tenant product",
-    stack: ["Next.js", "Supabase", "PostgreSQL"],
-    outcome:
-      "One reusable codebase any venue can be onboarded onto: QR menu browsing, product management, and ordering flows tuned for phones at the table.",
-    highlights: [
-      "The operator side gets the same care as the guest side: admin screens for restaurant data, categories, and menu items.",
-      "Reusable business patterns make onboarding another restaurant a configuration exercise.",
+    id: "tawqeeti",
+    name: "Tawqeeti",
+    what: "A booking platform for clinics and other appointment businesses. Clients book online and staff work from one calendar.",
+    built: "Each business gets its own space on a shared system, with an AI assistant and every screen in Arabic and English.",
+    stack: "Next.js, TypeScript, PostgreSQL, Drizzle, OpenAI API",
+    links: [{ label: "Open the platform", href: "https://tawqeeti-app.vercel.app" }],
+    views: [
+      { file: "taw-en", label: "English", alt: "Tawqeeti home page in English, showing a booking card and a day of appointments" },
+      { file: "taw-ar", label: "العربية", lang: "ar", alt: "The same page in Arabic, laid out from right to left" },
     ],
-    demonstrates:
-      "Two audiences, one codebase: staff at a laptop, guests on a phone at the table, and the tenant model that keeps them out of each other's way.",
-    vignette: "qr-menu",
-    links: [],
+    color: "#0b3f42",
+    hot: "#ffffff",
   },
   {
-    index: "03",
-    name: "Content Publishing Platform",
-    kind: "Editorial platform",
-    stack: ["Next.js", "TypeScript", "Supabase", "SEO"],
-    outcome:
-      "A content site with a real editorial workflow behind it: database-backed articles, categories, and a newsletter funnel, publishable from an admin screen.",
-    highlights: [
-      "Admin publishing workflow from draft to live, on reusable page layouts with per-page SEO metadata.",
-      "Newsletter collection wired into the same data layer, ready for an email pipeline.",
+    id: "itlegend",
+    name: "ITLegend Player",
+    what: "A video course library and player, built from a Figma design for the ITLegend frontend challenge.",
+    built: "It saves progress in the browser and adds worksheets, practice exams and keyboard controls. The code and test reports are public.",
+    stack: "Next.js, TypeScript, CSS Modules, Playwright",
+    links: [
+      { label: "Open the player", href: "https://itlegend-course-player-taupe.vercel.app" },
+      { label: "Read the source", href: "https://github.com/ahmadkassar1/itlegend-course-player" },
     ],
-    demonstrates:
-      "The publishing workflow came first: article schema, categories, and per-page SEO all hang off decisions made before any UI existed.",
-    vignette: "publishing",
-    links: [],
-  },
-  {
-    index: "04",
-    name: "Scoopadoop E-Commerce Store",
-    kind: "Storefront",
-    stack: ["Angular", "TypeScript", "Signals", "SCSS"],
-    outcome:
-      "A storefront where browsing, product detail, and cart flows use reactive state — interaction state runs on Angular signals end to end.",
-    highlights: [
-      "Reactive state with Angular Signals keeps interactions, loading states, and flow changes predictable.",
-      "Reusable component patterns and clean routing — the structure holds up as the catalog grows.",
+    views: [
+      { file: "itl-home", label: "Library", alt: "Course library with a featured lesson, search, filters and six video courses" },
+      { file: "itl-course", label: "Lesson", alt: "Lesson page with a video, topic list, course materials and comments" },
     ],
-    demonstrates:
-      "Fine-grained reactivity end to end: every cart change, filter, and loading state derives from signals instead of duplicated flags.",
-    vignette: "storefront",
-    links: [],
+    color: "#17402f",
+    hot: "#ffffff",
   },
 ];

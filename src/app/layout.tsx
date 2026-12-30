@@ -1,70 +1,45 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Newsreader } from "next/font/google";
-import { MotionProvider } from "@/components/motion/motion-provider";
+import { Schibsted_Grotesk } from "next/font/google";
 import { site } from "@/data/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  // Every serif usage on the site is italic — skip the normal-style subset.
-  style: ["italic"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — ${site.role}`,
-    template: `%s — ${site.name}`,
+    default: `${site.name}, ${site.role}`,
+    template: `%s, ${site.name}`,
   },
   description: site.description,
-  keywords: [
-    "full-stack developer",
-    "ERP specialist",
-    "B2B software",
-    "SaaS development",
-    "AI integrations",
-    "Angular developer",
-    "React developer",
-    "Next.js",
-    "TypeScript",
-    "ERP",
-    "Lebanon",
-  ],
+  keywords: ["full stack engineer", "React", "Next.js", "TypeScript", "Laravel", "PostgreSQL", "ERP", "SaaS", "Lebanon"],
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: site.url,
-    title: `${site.name} — ${site.role}`,
+    title: `${site.name}, ${site.role}`,
     description: site.description,
     siteName: site.name,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — ${site.role}`,
+    title: `${site.name}, ${site.role}`,
     description: site.description,
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#111110",
+  themeColor: "#f6f9fa",
 };
 
-// Static, hand-authored data — nothing user-supplied ever reaches this JSON.
+// Static, hand-authored data, nothing user-supplied ever reaches this JSON.
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -75,19 +50,7 @@ const personJsonLd = {
   sameAs: [site.github, site.linkedin],
   address: { "@type": "PostalAddress", addressCountry: "LB" },
   worksFor: { "@type": "Organization", name: "Horecons" },
-  knowsAbout: [
-    "Angular",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Tailwind CSS",
-    "Supabase",
-    "PostgreSQL",
-    "ERP systems",
-    "Full-stack development",
-    "Workflow automation",
-    "Frontend architecture",
-  ],
+  knowsAbout: ["React", "Next.js", "TypeScript", "Angular", "Laravel", "PostgreSQL", "MySQL", "ERP systems"],
 };
 
 export default function RootLayout({
@@ -96,23 +59,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable}`}>
+    <html lang="en" className={schibsted.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className="font-sans">
-        {/* Structural background: hairline grid fading from the top. Fixed,
-            painted once, never animated. */}
-        <div aria-hidden="true" className="bg-blueprint pointer-events-none fixed inset-0 -z-10" />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-accent focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-ground"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:bg-[#0b1726] focus:px-4 focus:py-2 focus:text-white"
         >
           Skip to content
         </a>
-        <MotionProvider>{children}</MotionProvider>
+        {children}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </body>
     </html>

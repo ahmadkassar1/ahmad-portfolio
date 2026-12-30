@@ -1,29 +1,26 @@
-/* Deliberately compact: this site leads with work and capability —
-   employment history is supporting evidence, not the spine. */
-
-export type Shipped = {
-  platform: string;
-  context: string;
-  period: string;
-  summary: string;
-};
-
-export const shipped: Shipped[] = [
+export const roles = [
   {
-    platform: "TheBridge ERP",
-    context: "Horecons",
-    period: "2025 – Present",
-    summary:
-      "Full stack features for a multi-tenant ERP across HR, payroll, inventory, accounting, sales, and project management. Laravel APIs and MySQL migrations, React and Next.js screens, and automated tests.",
+    company: "Horecons",
+    title: "Full Stack Engineer",
+    period: "2025 to now",
+    points: [
+      "Builds features for TheBridge, an ERP that serves many companies from one system: HR, payroll, inventory, accounting, sales and projects.",
+      "Writes the Laravel APIs, database migrations and permission checks, and the React and TypeScript screens that use them.",
+      "Tests the backend with Pest and the frontend with Vitest and Playwright.",
+    ],
   },
   {
-    platform: "Populus",
-    context: "Interphase",
-    period: "2024 – 2025",
-    summary:
-      "Kanban boards, form-builder flows, and website-builder modules on an ERP-style platform with configurable workflows.",
+    company: "Interphase",
+    title: "Front-end Developer, Angular",
+    period: "2024 to 2025",
+    points: ["Built Kanban boards, a form builder and a website builder for Populus, a task management platform."],
   },
 ];
 
-export const training =
-  "Programming Advices · Scrimba Learn React · 42 Beirut assessment participation";
+export const tools = [
+  { group: "Screens", items: "React, Next.js, TypeScript, Angular, Tailwind CSS" },
+  { group: "Servers", items: "Laravel, PHP, Node.js, REST APIs" },
+  { group: "Data", items: "PostgreSQL, MySQL, Prisma, Drizzle, Supabase" },
+  { group: "Tests", items: "Playwright, Vitest, Pest" },
+  { group: "Delivery", items: "Git, Docker Compose, Vercel, n8n" },
+];
